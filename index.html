@@ -691,13 +691,25 @@ body.flying #guide,body.flying #top,body.flying #chips,body.flying #fabs,body.fl
 .shfp{align-self:flex-start;margin:0 14px 8px;padding:9px 14px;border:0;border-radius:99px;background:rgba(255,255,255,.8);color:#2f5d43;font-weight:800;font-size:13px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 body.dogv #chips,body.dogv #fabs,body.dogv #flyPill,body.dogv #questPill,body.dogv #tophint{display:none!important}
 body.dogv.dogmap #chips{display:flex!important;bottom:calc(84px + env(safe-area-inset-bottom))}
-#dogbar{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px 8px;border-radius:22px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(40,30,50,.16);z-index:3}
-#dogbar button{display:grid;justify-items:center;gap:2px;min-width:52px;padding:6px 4px;border:0;border-radius:14px;background:transparent;color:#3b3043;font-size:11.5px;font-weight:700;cursor:pointer}
-#dogbar button span{font-size:20px;line-height:1}#dogbar button:active{background:rgba(59,48,67,.08)}
+#dogbar{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:8px 10px;border-radius:28px;background:rgba(255,250,246,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(60,40,70,.2),inset 0 0 0 2px rgba(255,255,255,.7);z-index:3}
+#dogbar button{display:grid;justify-items:center;gap:3px;min-width:46px;padding:2px 2px 0;border:0;background:transparent;color:#5a4a63;font-size:11px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dogbar button span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:20px;line-height:1;background:var(--bc,#ffe6ee);box-shadow:0 3px 0 rgba(60,40,70,.12);transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+#dogbar button:active span{transform:scale(.86) translateY(2px);box-shadow:0 1px 0 rgba(60,40,70,.12)}
+#dogbar button:nth-child(1){--bc:#ffe6ee}#dogbar button:nth-child(2){--bc:#fff0d6}#dogbar button:nth-child(3){--bc:#e6efff}#dogbar button:nth-child(4){--bc:#e9f8ef}#dogbar button:nth-child(5){--bc:#f1e8ff}#dogbar button:nth-child(6){--bc:#e3f4f6}#dogbar button:nth-child(7){--bc:#f3f0ea}
+@media (max-width:420px){#dogbar{gap:1px;padding:7px 6px}#dogbar button{min-width:44px}#dogbar button span{width:36px;height:36px;font-size:18px}}
 body.dogmap #dogbar button[data-k="map"]{background:rgba(59,48,67,.1)}
-#doghint{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);padding:5px 12px;border-radius:99px;background:rgba(46,39,51,.5);font-size:12px;color:#fff;white-space:nowrap;pointer-events:none}
+#doghint{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:5px 12px;border-radius:99px;background:rgba(46,39,51,.5);font-size:12px;color:#fff;white-space:nowrap;pointer-events:none}
 body:has(#veil:not([hidden])) #dogbar,body:has(#veil:not([hidden])) #doghint{display:none}
 body.flying #dogbar,body.flying #doghint{display:none}
+#festa{position:absolute;left:12px;top:calc(74px + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;border-radius:16px;background:#c8384a;color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(120,20,40,.28);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+#festa[hidden]{display:none}#festa:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){#festa:hover{transform:translateY(-1px)}}
+#festa .fr{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fff3e6;font-size:19px}
+#festa b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.01em}#festa small{display:block;font-size:11.5px;font-weight:600;color:#ffe3e7}
+body:has(#veil:not([hidden])) #festa,body.flying #festa{display:none}
+@media (max-width:640px){#festa{top:calc(64px + env(safe-area-inset-top));padding:6px 12px 6px 6px}#festa .fr{width:30px;height:30px;font-size:17px}#festa b{font-size:12.5px}#festa small{font-size:11px}}
+.mkfesta{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 10px 5px 5px;border-radius:99px;background:#c8384a;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.mkfesta i{font-style:normal;padding:2px 8px;border-radius:99px;background:#fff3e6;color:#a32a3b;font-size:11.5px}
 .mhh{position:relative;margin:14px;padding:14px 56px 14px 16px;border-radius:20px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:420px}
 .mhh .x{top:10px;right:10px}
 .mhh small{font:600 10px "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#4a7a5c}
@@ -771,6 +783,7 @@ body.flying #dogbar,body.flying #doghint{display:none}
   </div>
   <div id="near" hidden><div class="ic" id="nearIc"></div><div><b id="nearT"></b><small id="nearS"></small></div><button class="go" id="nearGo">들어가기</button></div>
   <div id="chips"></div>
+  <a id="festa" hidden target="_blank" rel="noopener" data-fc="badge"></a>
   <div id="fabs"><button class="fab" id="fabMem" aria-label="추억 지구본">🌍<span>추억</span></button><button class="fab" id="fabShot" aria-label="사진 찍기">📸<span>사진</span></button><button class="fab" id="fabInv" aria-label="친구 초대">💌<span>초대</span></button></div>
   <div id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 </div>
@@ -800,11 +813,14 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 function track(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}}
 const FF='"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
 try{await Promise.race([Promise.all([document.fonts.load('800 64px "Pretendard Variable"','놀로랜드 설채현 수의사 교육상담소 추천 마켓 성향평가 놀로데이 특가 회전목마 바이킹 운동장 행운 뽑기 산타의 행운 선물 프롬프트 맛집 크리스마스에 오신 걸 환영해요 댕냥상식 퀴즈 카페놀로 맛집 골목 청담에 진짜 있어요 우리 강아지 전문 트레이너 어서 와요 반가워요 오늘도 즐겁게 산책해요 크리스마스 파티'),document.fonts.load("800 64px 'Noto Sans KR'"),document.fonts.load("500 16px 'Noto Sans KR'")]),new Promise(r=>setTimeout(r,600))]);}catch(e){}
 
 const K = "https://www.knollo.store";
+// 12/22 자사몰 연말마켓(YEAR-END FESTA) 연결 · 12/29 00:00 자동 종료 · 지금은 영양제위크(12/28까지) · ?festa=on 으로 미리보기
+const FESTA=(()=>{const end=Date.parse("2026-12-29T00:00:00+09:00"),now=Date.now(),on=now<end||/[?&]festa=on/.test(location.search);const d=Math.max(0,Math.floor((end-now)/864e5));return {on,url:K+"/event/2026YEARENDFESTA",week:"영양제위크",dd:d>0?"D-"+d:"오늘 마감"};})();
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 // 보류 기능 스위치 (공개 버전은 build_fair.py 가 모두 false 로 바꿔요)
 const FEAT={reward:false,sunrise:false,courses:false,playground:false,match:false,missions:false,stamps:true,invite:false,aiwall:false,pshop:true};
@@ -884,6 +900,12 @@ const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1,1,{t
 const RP=new RenderPass(scene, camera);composer.addPass(RP);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .3, .45, 1.12); bloom.enabled = !LOW_END; composer.addPass(bloom);
 composer.addPass(new OutputPass());
+/* 12/10 미니어처(틸트시프트) + 따뜻한 색감·비네팅 — 강아지 눈 보기에서만 켜요 */
+const TS_V=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const tsBlur=d=>new ShaderPass({uniforms:{tDiffuse:{value:null},uDir:{value:new THREE.Vector2(d[0],d[1])},uRes:{value:new THREE.Vector2(1,1)},uFocus:{value:.42},uBand:{value:.2}},vertexShader:TS_V,fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 uDir,uRes;uniform float uFocus,uBand;varying vec2 vUv;void main(){float k=smoothstep(uBand,uBand+.32,abs(vUv.y-uFocus));vec2 st=uDir/uRes*k*2.2;vec4 c=texture2D(tDiffuse,vUv)*.227;c+=(texture2D(tDiffuse,vUv+st*1.38)+texture2D(tDiffuse,vUv-st*1.38))*.316;c+=(texture2D(tDiffuse,vUv+st*3.23)+texture2D(tDiffuse,vUv-st*3.23))*.07;gl_FragColor=c;}`});
+const TS1=tsBlur([1,0]),TS2=tsBlur([0,1]);
+const GRADE=new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:TS_V,fragmentShader:`uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=mix(c.rgb,c.rgb*vec3(1.04,1.,.96),.8);float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,1.08);vec2 p=vUv-.5;c.rgb*=1.-dot(p,p)*.55;gl_FragColor=c;}`});
+[TS1,TS2,GRADE].forEach(p=>{p.enabled=false;composer.addPass(p);});
 
 // sky gradient
 {
@@ -903,6 +925,7 @@ scene.add(sun);
 
 /* ---------- helpers ---------- */
 const TOON=(()=>{const d=new Uint8Array([190,235,255]);const t=new THREE.DataTexture(d,3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t;})();
+const DOT_TEX=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.55,"rgba(255,255,255,.9)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.beginPath();x.arc(32,32,32,0,7);x.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
 function TM(o={}){const p={...o};["roughness","metalness","envMapIntensity","flatShading"].forEach(k=>delete p[k]);return new THREE.MeshToonMaterial({gradientMap:TOON,...p});}
 const M = (c,o={}) => TM({color:c, ...o});
 const OUT_M=new THREE.MeshBasicMaterial({color:"#6b4f45",side:THREE.BackSide});
@@ -1453,7 +1476,7 @@ const butterflies=[];
 const PN=170,ppos=new Float32Array(PN*3),pcol=new Float32Array(PN*3);
 for(let i=0;i<PN;i++){ppos[i*3]=rand(-24,24);ppos[i*3+1]=rand(0,10);ppos[i*3+2]=rand(-22,22);const c=new THREE.Color(["#f7b6c6","#ffe1ea","#ffffff","#ffd9a8"][i%4]);pcol[i*3]=c.r;pcol[i*3+1]=c.g;pcol[i*3+2]=c.b;}
 const petalG=new THREE.BufferGeometry();petalG.setAttribute("position",new THREE.BufferAttribute(ppos,3));petalG.setAttribute("color",new THREE.BufferAttribute(pcol,3));
-scene.add(new THREE.Points(petalG,new THREE.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.9,depthWrite:false})));
+scene.add(new THREE.Points(petalG,new THREE.PointsMaterial({map:DOT_TEX,alphaTest:.05,size:.16,vertexColors:true,transparent:true,opacity:.9,depthWrite:false})));
 // grass tufts
 {
   const N=1500,geo=new THREE.ConeGeometry(.09,.45,4);geo.translate(0,.22,0);
@@ -2306,7 +2329,7 @@ const xmasBulbs=[];let ornGroup=null;const partyDogs=[];let santa=null;
   ps.traverse(o=>{if(o.isMesh){o.userData.booth="partyshot";clickables.push(o);}});obstacles.push({x:ps.position.x,z:ps.position.z,r:.5});
   // area snow
   const N=260,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=XM.x+rand(-10,10);pos[i*3+1]=rand(0,12);pos[i*3+2]=XM.z+rand(-10,10);}
-  const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:"#fff",size:.17,transparent:true,opacity:.95,depthWrite:false})));XM.snow={pos,sg,N};
+  const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({map:DOT_TEX,alphaTest:.05,color:"#fff",size:.17,transparent:true,opacity:.95,depthWrite:false})));XM.snow={pos,sg,N};
   const lb=label("크리스마스 파티","🎄","#d9485f",.95);lb.position.set(XM.x+4,6.4,XM.z-7);g.add(lb);
 }
 function santaHat(d,s=1){const h=d.userData.head,g=new THREE.Group();g.position.set(-.04,.48,-.02);g.rotation.z=.32;h.add(g);
@@ -2345,7 +2368,7 @@ const GIFTS=[{e:"🦷",t:"양치 습관 선물",d:"오늘 밤엔 손가락으로
 function santaGift(){
   const g=GIFTS[Math.floor(Math.random()*GIFTS.length)];
   openSheet(`<div class="intro">${X}<div class="em gift">🎁</div><h2>산타 설쌤의 선물</h2><p>${esc(dname())}${batchim(dname())?"이":""}에게 선물 상자가 도착했어요!</p><button class="cta" id="gOpen">🎁 상자 열기</button><div id="gOut"></div></div>`);
-  $("#gOpen").onclick=()=>{$("#gOpen").remove();confetti();hearts();$("#gOut").innerHTML=`<div class="res" style="background:#fde3ea;color:#3b3043;margin-top:12px"><div class="big">${g.e}</div><div class="t">${g.t}</div><p>${g.d}</p></div>${cta(K+g.u,g.b)}`;};
+  $("#gOpen").onclick=()=>{$("#gOpen").remove();confetti();hearts();$("#gOut").innerHTML=`<div class="res" style="background:#fde3ea;color:#3b3043;margin-top:12px"><div class="big">${g.e}</div><div class="t">${g.t}</div><p>${g.d}</p></div>${cta(K+g.u,g.b)}${FESTA.on?`<a class="cta ghost" href="${FESTA.url}" data-fc="tree_gift" target="_blank" rel="noopener">🎄 자사몰 트리 선물(랜덤혜택)도 열어 보기</a>`:""}`;};
 }
 function partyPhoto(){
   flash();const cp=camera.position.clone(),cq=camera.quaternion.clone();
@@ -2489,7 +2512,7 @@ function tickCourse(dt){
 /* ---------- 🎄 season mode (auto in December, toggle anytime) ---------- */
 let seasonOn=!/[?&]xmas=off/.test(location.search); // 12/4 유저 요청: 전체 크리스마스 컨셉 (항상 켬)
 const gSnowN=700,gSnowPos=new Float32Array(gSnowN*3);for(let i=0;i<gSnowN;i++){gSnowPos[i*3]=rand(-24,24);gSnowPos[i*3+1]=rand(0,16);gSnowPos[i*3+2]=rand(-24,24);}
-const gSnowG=new THREE.BufferGeometry();gSnowG.setAttribute("position",new THREE.BufferAttribute(gSnowPos,3));const gSnow=new THREE.Points(gSnowG,new THREE.PointsMaterial({color:"#fff",size:.16,transparent:true,opacity:.9,depthWrite:false}));scene.add(gSnow);
+const gSnowG=new THREE.BufferGeometry();gSnowG.setAttribute("position",new THREE.BufferAttribute(gSnowPos,3));const gSnow=new THREE.Points(gSnowG,new THREE.PointsMaterial({map:DOT_TEX,alphaTest:.05,color:"#fff",size:.16,transparent:true,opacity:.9,depthWrite:false}));scene.add(gSnow);
 /* 🎄 시즌 장식: 나무 눈모자·전구, 부스마다 작은 트리와 선물 상자, 눈 더미 */
 const xDecor=new THREE.Group();xDecor.visible=false;scene.add(xDecor);
 {
@@ -3204,7 +3227,7 @@ const MK_STYLE={teeth:{w:"BRUSH",c:"#cfe8ff",a:"#2f6db5",f:["🦷","🫧","✨"]
 function viewPick(b){
   if(!MARKET2_ON)return viewPickOld(b);
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let wk=worryK,idx=0,busy=false;track("pick_open");
-  openSheet(`<div class="mkw" id="mkw"><div class="mkh"><div><small>KNOLLO LAND · MARKET</small><b>🛍️ 설쌤 추천 마켓</b></div>${X}</div>
+  openSheet(`<div class="mkw" id="mkw"><div class="mkh"><div><small>KNOLLO LAND · MARKET</small><b>🛍️ 설쌤 추천 마켓</b>${FESTA.on?`<a class="mkfesta" href="${FESTA.url}" data-fc="market" target="_blank" rel="noopener"><i>${FESTA.week}</i>연말마켓 ${FESTA.dd} · 12/28까지 →</a>`:""}</div>${X}</div>
     <div class="mktabs" id="mkTabs" role="tablist">${WORRY.map(x=>`<button data-k="${x.k}" role="tab"><span>${x.e}</span>${x.t}</button>`).join("")}</div>
     <div class="mkstage" id="mkStage"><div class="mkword" id="mkWord"></div><div class="mkfl" id="mkFl"></div>
       <button class="mkar l" id="mkPrev" aria-label="이전 제품">‹</button><a class="mkcard" id="mkCard" target="_blank" rel="noopener"><img id="mkImg" alt=""></a><button class="mkar r" id="mkNext" aria-label="다음 제품">›</button>
@@ -3342,12 +3365,12 @@ function showStampsK(finish){
     ...RIDES.map(r=>({id:r.id,on:rides.has(r.id),e:r.icon,t:r.name,c:"#6aa8e6",go:RIDE_WALK[r.id]}))];
   track("stamp_card",{n,finish:finish?1:0});
   openSheet(`<div class="skw">${X}<div class="skh"><small>KNOLLO LAND · STAMP CARD</small><h2>${finish?"발도장 카드를 다 채웠어요!":`${esc(dname())}의 발도장 카드`}</h2>
-    <p>${finish?"부스와 놀이기구를 모두 즐겼어요. 완주 선물을 확인해 보세요.":`부스에 들어가거나 놀이기구를 타면 빨간 발도장이 찍혀요. 빈 칸을 누르면 바로 거기로 가요.`}</p></div>
+    <p>${finish?(FESTA.on?"부스와 놀이기구를 모두 즐겼어요. 놀로스토어 연말마켓 쿠폰팩으로 이어서 즐겨 보세요.":"부스와 놀이기구를 모두 즐겼어요. 놀로스토어도 한번 둘러보세요."):`부스에 들어가거나 놀이기구를 타면 빨간 발도장이 찍혀요. 빈 칸을 누르면 바로 거기로 가요.`}</p></div>
     <div class="skcard"><div class="skch"><b>놀로랜드 한 바퀴</b><span>${n} / ${NS}</span></div>
       <div class="skgrid">${cells.map(c=>`<button class="skb${c.on?" done":""}" data-go="${c.go}" style="--c:${c.c}" aria-label="${esc(c.t)}${c.on?", 발도장 받음":", 가기"}"><span class="awn"></span><span class="ic">${c.e}</span><b>${esc(c.t)}</b><small>${c.on?"발도장 쾅!":"눌러서 가기"}</small><span class="paw">${PAW_SVG}</span></button>`).join("")}</div>
-      <div class="skgoal"><div class="dots">${cells.map((_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div><p>${n>=NS?"<b>다 모았어요!</b> 완주 선물이 열렸어요":`<b>${NS-n}칸</b> 더 채우면 완주 선물이 열려요`}</p></div></div>
-    <div class="skgift${n>=NS?"":" locked"}"><span>🎁</span><div><b>완주 선물 · 놀로스토어 혜택</b><small>${n>=NS?"놀로스토어에서 오늘의 혜택을 확인해 보세요":"발도장을 모두 모으면 열려요"}</small></div></div>
-    ${n>=NS?cta(LUCKY.url,"🎟️ 놀로스토어 혜택 확인하기"):`<button class="cta" data-close>계속 둘러보기</button>`}</div>`);
+      <div class="skgoal"><div class="dots">${cells.map((_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div><p>${n>=NS?(FESTA.on?"<b>다 모았어요!</b> 연말마켓 쿠폰팩 받으러 가요":"<b>다 모았어요!</b> 완주 기념 카드 완성"):`<b>${NS-n}칸</b> 더 채우면 완주예요`}</p></div></div>
+    <div class="skgift${n>=NS?"":" locked"}"><span>🎁</span><div><b>${FESTA.on?"놀로스토어 연말마켓 쿠폰팩":"완주 기념 카드"}</b><small>${FESTA.on?`최대 2만 5천원 쿠폰팩 · ${FESTA.week} 진행 중 · 12/28까지`:"발도장을 모두 모으면 완성돼요"}</small></div></div>
+    ${n>=NS?(FESTA.on?`<a class="cta" href="${FESTA.url}" data-fc="stamp_complete" target="_blank" rel="noopener">🎟️ 연말마켓 쿠폰팩 받으러 가기 ${ARROW}</a>`:cta(K,"🛍️ 놀로스토어 둘러보기")):`<button class="cta" data-close>계속 둘러보기</button>`}</div>`);
   sheet.querySelectorAll(".skb:not(.done)").forEach(b=>b.onclick=()=>{track("stamp_go",{to:b.dataset.go});closeSheet();setTimeout(()=>walkTo(b.dataset.go),250);});
 }
 /* 🍯 OX 퀴즈 벌집 진행 표시 */
@@ -4435,7 +4458,7 @@ function showStamps(finish){
    ${FEAT.playground?`<div class="sec">🎾 놀이 챌린지 ${plays.size}/3</div>`:""}<div class="stamps three"${FEAT.playground?"":" hidden"}>${Object.entries(ST).map(([k,v])=>`<div class="st${plays.has(k)?" on":""}" style="${plays.has(k)?"background:#e6f6ee":""}">${plays.has(k)?v.icon:""}<small>${v.name.split(" ")[0]}</small></div>`).join("")}</div>
    <div class="sec">🎄 시즌 도장</div><div class="stamps three">${[["orn","🎄","트리 장식",SEASON.has("orn"),1],["cafe","☕","카페놀로",SEASON.has("cafe"),CAFE_ON],["wish","🌅","새해 소원",SEASON.has("wish"),FEAT.sunrise],["walk","🐾","산책 완주",Object.keys(walks).length>0,FEAT.courses]].filter(x=>x[4]).map(([k,e,n,on])=>`<div class="st${on?" on":""}" style="${on?"background:#fff1d6":""}">${on?e:""}<small>${n}</small></div>`).join("")}</div>
    <div style="height:18px"></div>
-   ${finish?cta(LUCKY.url,"🎟️ 놀로스토어 혜택 확인하기")+`<a class="cta ghost" href="${K}" target="_blank" rel="noopener">놀로스토어 구경 가기</a>`:`<button class="cta" data-close>계속 둘러보기</button>`}</div>`);
+   ${finish?(FESTA.on?`<a class="cta" href="${FESTA.url}" data-fc="tour_complete" target="_blank" rel="noopener">🎟️ 연말마켓 쿠폰팩 받으러 가기 ${ARROW}</a>`:"")+`<a class="cta ghost" href="${K}" target="_blank" rel="noopener">놀로스토어 구경 가기</a>`:`<button class="cta" data-close>계속 둘러보기</button>`}</div>`);
 }
 function confetti(){const cs=["#f28daa","#ffd36b","#5fb8a0","#6aa8e6","#b48ae8"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"%";d.style.background=cs[i%5];d.style.animationDelay=Math.random()*.8+"s";d.style.animationDuration=2+Math.random()*1.5+"s";$("#app").appendChild(d);setTimeout(()=>d.remove(),4200);}}
 function setName(n){dogName=n.trim().slice(0,10);store.set("knollo.fair.name",dogName);meLbl.material.map=labelTex(dogName||"우리 강아지","","#f28daa");}
@@ -4488,7 +4511,7 @@ function startFly(after){
 }
 
 /* ---------- loop ---------- */
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setPixelRatio(PR_MAX);composer.setSize(w,h);bloom.setSize(w/2,h/2);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function resize(){const w=innerWidth,h=innerHeight;if(typeof TS1!=="undefined"){TS1.uniforms.uRes.value.set(w,h);TS2.uniforms.uRes.value.set(w,h);}renderer.setSize(w,h,false);composer.setPixelRatio(PR_MAX);composer.setSize(w,h);bloom.setSize(w/2,h/2);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener("resize",resize);resize();
 const clock=new THREE.Clock();
 const camOff=new THREE.Vector3();
@@ -4544,6 +4567,7 @@ function frame(){
   sun.position.set(me.position.x-14,26,me.position.z+16);sun.target.position.set(me.position.x,0,me.position.z);sun.target.updateMatrixWorld();
   tickExtras(t,dt);
   if(window.__alt){try{window.__alt.tick(dt,t);}catch(e){}RP.scene=window.__alt.scene;RP.camera=window.__alt.camera;}else{RP.scene=scene;RP.camera=camera;}
+  {const on=VIEW_MODE==="dog"&&!window.__alt&&!flyCam&&!LOW_END;TS1.enabled=TS2.enabled=on;GRADE.enabled=VIEW_MODE==="dog"&&!window.__alt;}
   composer.render(dt);
   requestAnimationFrame(frame);
 }
@@ -4559,12 +4583,12 @@ function dogCam(dt,t){ // 산사처럼: 강아지 바로 뒤 낮은 어깨 높�
   if(!DOGV.drag&&target&&!keys.size){let d=me.rotation.y-DOGV.h;d=Math.atan2(Math.sin(d),Math.cos(d));DOGV.h+=d*Math.min(1,dt*2.2);}
   const back=DOGV.dist*(a<.62?1.25:1),want=new THREE.Vector3(me.position.x-Math.sin(DOGV.h)*back,1.2+back*.22,me.position.z-Math.cos(DOGV.h)*back);
   {const head=me.position.clone();head.y=1.2;const dv=want.clone().sub(head),L=dv.length();dv.normalize();OCC_RAY.set(head,dv);OCC_RAY.far=L;
-   if(!DOGV.occ||(DOGV.occF=(DOGV.occF||0)+1)%3===0){DOGV.occ=null;const h=OCC_RAY.intersectObjects(clickables,false).find(x=>x.object.userData.booth!=="me"&&x.object.visible);if(h)DOGV.occ=Math.max(1.2,h.distance-.35);}
-   if(DOGV.occ&&DOGV.occ<L){want.copy(head).addScaledVector(dv,DOGV.occ);camera.position.lerp(want,1-Math.pow(.0001,dt));}else camera.position.lerp(want,1-Math.pow(.004,dt));}
+   if(!DOGV.occ||(DOGV.occF=(DOGV.occF||0)+1)%3===0){DOGV.occ=null;const h=OCC_RAY.intersectObjects(clickables,false).find(x=>x.object.userData.booth!=="me"&&x.object.visible);if(h)DOGV.occ=Math.max(3.4,h.distance-.35);}
+   if(DOGV.occ&&DOGV.occ<L){const lost=L-DOGV.occ;want.copy(head).addScaledVector(dv,DOGV.occ);want.y+=lost*.15;camera.position.lerp(want,1-Math.pow(.0001,dt));}else camera.position.lerp(want,1-Math.pow(.004,dt));}
   camLook.lerp(new THREE.Vector3(me.position.x+Math.sin(DOGV.h)*8,1.5,me.position.z+Math.cos(DOGV.h)*8),1-Math.pow(.004,dt));camera.lookAt(camLook);
-  dogEmoteTick(dt,t);dogLabels();dogSound(dt);}
+  dogEmoteTick(dt,t);dogLabels();dogSound(dt);dogCute(dt,t);}
 function dogEmote(k){if(ride||game)return;target=null;pathPts=[];openOnArrive=null;DOGV.em={k,t:0,r0:me.rotation.y};track("dog_emote",{k});
-  if(k==="bark"){hearts();toast("🐶 멍!");}if(k==="paw")toast("🐾 손!");if(k==="sit")toast("🐶 앉아!");}
+  dogBubble({bark:"멍멍!",paw:"손! 🐾",sit:"앉아! 🐶",spin:"빙글 ✨"}[k]);if(k==="bark"||k==="spin")hearts();}
 function dogEmoteTick(dt,t){const E=DOGV.em,u=me.userData;if(!E)return;E.t+=dt;const p=Math.min(1,E.t/1.6),up=Math.sin(Math.min(1,p*1.25)*Math.PI);
   if(E.k==="sit"){u.inner.rotation.x=-.32*up;u.inner.position.y=-.1*up;u.legs[2].rotation.x=-1.1*up;u.legs[3].rotation.x=-1.1*up;u.head.rotation.x=-.2*up;u.tail.rotation.z=Math.sin(t*16)*.8;}
   else if(E.k==="paw"){u.legs[0].rotation.x=-1.4*up;u.head.rotation.z=.2*up;u.tail.rotation.z=Math.sin(t*18)*.9;}
@@ -4580,6 +4604,26 @@ function dogEmoteTick(dt,t){const E=DOGV.em,u=me.userData;if(!E)return;E.t+=dt;c
   canvas.addEventListener("wheel",e=>{if(VIEW_MODE==="dog"){e.preventDefault();DOGV.dist=Math.max(3.5,Math.min(12,DOGV.dist*(1+Math.sign(e.deltaY)*.1)));return;}if(VIEW_MODE!=="air")return;e.preventDefault();AIR.dist=Math.max(22,Math.min(72,AIR.dist*(1+Math.sign(e.deltaY)*.08)));AIR.auto=false;AIR.idle=0;},{passive:false});
   if(VIEW_MODE)setTimeout(()=>{const go=()=>{if(!veil.hidden||document.body.classList.contains("flying")){setTimeout(go,1500);return;}if(VIEW_MODE==="air")toast("🛩️ 드래그로 돌려 보고, 가고 싶은 곳을 눌러요");};go();},2500);
   if(VIEW_MODE)track("view_mode",{mode:VIEW_MODE});}
+
+/* 12/10 더 귀엽게: 눈길 발자국, 눈가루, 엉덩이 실룩, 말풍선 */
+const PRINTS=[],PUFFS=[];let printT=0,printSide=1,bub=null;
+{const pg=new THREE.CircleGeometry(.11,12),tg=new THREE.CircleGeometry(.045,8);
+ for(let i=0;i<48;i++){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:"#9fb0cc",transparent:true,opacity:0,depthWrite:false});
+   const pad=new THREE.Mesh(pg,m);pad.scale.set(1,1.2,1);g.add(pad);[[-.08,.12],[-.03,.16],[.03,.16],[.08,.12]].forEach(([x,z])=>{const t=new THREE.Mesh(tg,m);t.position.set(x,0,z);t.rotation.x=0;g.add(t);});
+   g.children.forEach(c=>c.rotation.x=-Math.PI/2);g.position.y=.035;g.visible=false;scene.add(g);PRINTS.push({g,m,life:0});}
+ const sg=new THREE.SphereGeometry(.07,6,5);for(let i=0;i<24;i++){const m=new THREE.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:0,depthWrite:false});const p=new THREE.Mesh(sg,m);p.visible=false;scene.add(p);PUFFS.push({p,m,life:1,v:new THREE.Vector3()});}}
+function dogBubble(txt){if(!txt)return;if(bub){me.remove(bub);bub.material.map&&bub.material.map.dispose();}bub=label(txt,"","#f28daa",.4);bub.material.color.set("#ddd2e2");{const i=LABELS.indexOf(bub);if(i>=0)LABELS.splice(i,1);}bub.position.set(0,2.35,0);bub.userData.t=0;bub.userData.s0=bub.scale.clone();me.add(bub);}
+function dogCute(dt,t){const moving=!!(target||keys.size)&&!DOGV.em;const u=me.userData;
+  if(moving){u.inner.rotation.z=Math.sin(t*13+u.phase)*.07;printT-=dt;if(printT<=0){printT=.2;printSide*=-1;const P=PRINTS.find(x=>x.life<=0)||PRINTS.reduce((a,b)=>a.life<b.life?a:b);
+      const ry=me.rotation.y;P.g.position.set(me.position.x+Math.cos(ry)*.17*printSide-Math.sin(ry)*.25,.035,me.position.z-Math.sin(ry)*.17*printSide-Math.cos(ry)*.25);P.g.rotation.y=ry;P.g.visible=true;P.life=9;
+      for(let i=0;i<2;i++){const F=PUFFS.find(x=>x.life>=1);if(!F)break;F.life=0;F.p.visible=true;F.p.position.set(P.g.position.x+(Math.random()-.5)*.2,.1,P.g.position.z+(Math.random()-.5)*.2);F.v.set((Math.random()-.5)*.6,.9+Math.random()*.5,(Math.random()-.5)*.6);}}}
+  else if(!DOGV.em)u.inner.rotation.z*=.85;
+  PRINTS.forEach(P=>{if(P.life>0){P.life-=dt;P.m.opacity=Math.min(.55,P.life/9*.7);if(P.life<=0)P.g.visible=false;}});
+  PUFFS.forEach(F=>{if(F.life<1){F.life+=dt*1.6;F.p.position.addScaledVector(F.v,dt);F.v.y-=dt*2.2;F.p.scale.setScalar(.6+F.life*1.2);F.m.opacity=(1-F.life)*.85;if(F.life>=1)F.p.visible=false;}});
+  if(bub){const B=bub.userData;B.t+=dt;const k=B.t<.18?B.t/.18*1.15:B.t<.3?1.15-(B.t-.18)/.12*.15:1;bub.scale.set(B.s0.x*k,B.s0.y*k,1);bub.position.y=2.35+Math.min(B.t,.3)*.5;if(B.t>1.6){bub.material.opacity=Math.max(0,1-(B.t-1.6)/.4);if(B.t>2){me.remove(bub);bub=null;}}}}
+
+/* 🎄 연말마켓 배지 (12/22~12/28) */
+if(FESTA.on){const f=$("#festa");f.href=FESTA.url;f.innerHTML=`<span class="fr">🎁</span><span class="ft"><b>연말마켓 · ${FESTA.week}</b><small>쿠폰팩 최대 2만 5천원 · ${FESTA.dd}</small></span>`;f.hidden=false;}
 
 /* 산사 분위기 (12/4): 이름표는 가까울 때만, 겨울 저녁 조명, 바람·발소리, 오가는 이웃 절반 */
 const OCC_RAY=new THREE.Raycaster();const _lp=new THREE.Vector3();
@@ -4599,9 +4643,17 @@ function dogSound(dt){if(!DSND||DOGV.mute)return;if(target||keys.size){DSND.step
 if(VIEW_MODE==="dog"){
   scene.fog.near=60;scene.fog.far=230;camera.far=260;camera.updateProjectionMatrix();
   const mg=new THREE.Group();scene.add(mg);const snowM=M("#ffffff");
-  for(let i=0;i<22;i++){const a=i/22*Math.PI*2+Math.random()*.12,R=105+Math.random()*25,h=18+Math.random()*22,w=h*(1.1+Math.random()*.6);
-    const m=mk(new THREE.ConeGeometry(w,h,7),M(i%2?"#8fa3bf":"#a3b4cb"),Math.cos(a)*R,h/2-1,Math.sin(a)*R,false);m.rotation.y=Math.random()*3;mg.add(m);
-    const c=mk(new THREE.ConeGeometry(w*.34,h*.34,7),snowM,Math.cos(a)*R,h-h*.17-1,Math.sin(a)*R,false);c.rotation.y=m.rotation.y;mg.add(c);}
+  // 12/10 겹겹이 부드러운 산등성이 (멀수록 연하게, 봉우리엔 눈) — 360° 그림 배경
+  const ridge=(x,seed,amp)=>{let y=0;[[2,.5],[3,.35],[5,.22],[8,.12],[13,.07],[21,.04]].forEach(([f,a],k)=>{y+=Math.sin(x*f+seed*(k+1)*1.7)*a+Math.sin(x*f*1.5+seed*3.1+k)*a*.4;});return y*amp;};
+  const layer=(R,H,base,top,snow,seed,amp,y0)=>{const W=4096,Hc=512;const c=document.createElement("canvas");c.width=W;c.height=Hc;const x=c.getContext("2d");
+    const pts=[];for(let i=0;i<=W;i+=4){const t=i/W*Math.PI*2;pts.push([i,Hc*(.55-ridge(t,seed,amp))]);}
+    const g=x.createLinearGradient(0,Hc*.1,0,Hc);g.addColorStop(0,top);g.addColorStop(1,base);x.fillStyle=g;x.beginPath();x.moveTo(0,Hc);pts.forEach(([a,b])=>x.lineTo(a,b));x.lineTo(W,Hc);x.closePath();x.fill();
+    if(snow){x.save();x.beginPath();x.moveTo(0,Hc);pts.forEach(([a,b])=>x.lineTo(a,b));x.lineTo(W,Hc);x.closePath();x.clip();x.fillStyle=snow;x.beginPath();x.moveTo(0,0);pts.forEach(([a,b])=>{const t=a/W*Math.PI*2,lift=b<Hc*.3?(Hc*.3-b)*.6+5+Math.sin(t*40+seed)*4:0;x.lineTo(a,b+lift);});x.lineTo(W,0);x.closePath();x.fill();x.restore();}
+    const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=THREE.RepeatWrapping;tx.anisotropy=4;
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,96,1,true),new THREE.MeshBasicMaterial({map:tx,transparent:true,side:THREE.BackSide,fog:false,depthWrite:false}));m.position.y=y0+H/2;m.rotation.y=seed;m.renderOrder=-5+R/100;mg.add(m);};
+  layer(175,70,"#9c8cbb","#b9a9d2","#f3ecf6",.7,.42,-6);
+  layer(140,52,"#76709f","#978fc0","#f7f3fa",2.3,.38,-5);
+  layer(110,34,"#56648f","#7a88b3","#ffffff",4.1,.3,-4);
   const tg=new THREE.ConeGeometry(1.6,5,8),tM=[M("#2f7a55"),M("#3f8a5f"),M("#27694a")];
   for(let i=0;i<120;i++){const a=Math.random()*Math.PI*2,R=48+Math.random()*30,x=Math.cos(a)*R,z=Math.sin(a)*R;if(Math.abs(x)<5&&z>20)continue;const s=.8+Math.random()*1.1;
     const t=mk(tg,tM[i%3],x,2.5*s,z,false);t.scale.setScalar(s);mg.add(t);const sc=mk(new THREE.ConeGeometry(.7,1.2,8),snowM,x,4.6*s,z,false);sc.scale.setScalar(s);mg.add(sc);}
@@ -4631,7 +4683,7 @@ document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closes
   if(el.id==="inGo")return; // 입장은 아래 enterFair 에서 기록해요
   let u;try{u=new URL(el.getAttribute("href"),"https://www.knollo.store");}catch(x){return;}
   if(!/(^|\.)knollo\.store$/.test(u.hostname)||u.hostname==="fair.knollo.store")return;
-  for(const k in UTM)u.searchParams.set(k,UTM[k]);u.searchParams.set("utm_content",gaCtx);el.href=u.toString();
+  for(const k in UTM)u.searchParams.set(k,UTM[k]);u.searchParams.set("utm_content",el.dataset.fc||gaCtx);if(el.dataset.fc)u.searchParams.set("utm_campaign","knolloland_yearendfesta");el.href=u.toString();
   track("store_click",{link_url:(u.origin+u.pathname).slice(0,120),link_text:(el.textContent||"").trim().slice(0,40),place:gaCtx});},true);
 }
 
